@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>레전드야생 서버</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="background"></div>
+  <div id="top-alerts" class="top-alerts"></div>
+
+  <header class="topbar">
+    <div class="brand" id="brand-text">레전드야생</div>
+    <nav class="nav">
+      <a href="#home" id="nav-home">홈</a>
+      <a href="#info" id="nav-info">서버정보</a>
+      <a href="#apply" id="nav-apply">가입신청</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero card" id="home">
+      <div class="hero-left">
+        <p class="badge" id="badge-text">KOREAN MINECRAFT SERVER</p>
+        <h1 id="hero-title">레전드야생 서버</h1>
+        <p class="desc" id="home-desc">깔끔한 시스템과 안정적인 운영을 목표로 하는 한국 마인크래프트 서버입니다.</p>
+
+        <div class="button-row">
+          <button class="primary-btn" id="copy-btn" onclick="copyIP()">서버 주소 복사</button>
+          <button class="secondary-btn" id="apply-btn" onclick="scrollToApply()">가입 신청하기</button>
+        </div>
+
+        <div class="server-box five-col">
+          <div>
+            <span class="label" id="server-address-label">서버 주소</span>
+            <strong id="server-ip">ls.lucystudio.kr:50270</strong>
+          </div>
+          <div>
+            <span class="label" id="server-status-label">서버 상태</span>
+            <strong id="server-status">확인 중...</strong>
+          </div>
+          <div>
+            <span class="label" id="server-online-count-label">현재 접속 인원</span>
+            <strong id="server-online-count">0명</strong>
+          </div>
+          <div>
+            <span class="label" id="server-pending-count-label">현재 대기 인원</span>
+            <strong id="server-pending-count">0명</strong>
+          </div>
+          <div>
+            <span class="label" id="server-accepted-count-label">접속 가능 인원</span>
+            <strong id="server-accepted-count">0명</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-grid" id="info">
+      <div class="card info-card">
+        <h2 id="info-title">서버 특징</h2>
+        <ul id="features-list"></ul>
+      </div>
+
+      <div class="card info-card">
+        <h2 id="guide-title">접속 안내</h2>
+        <ul id="guides-list"></ul>
+      </div>
+    </section>
+
+    <section class="card apply-section" id="apply">
+      <div class="section-title-wrap">
+        <p class="mini-title" id="join-mini-title">JOIN REQUEST</p>
+        <h2 id="join-title">가입 신청</h2>
+        <p class="section-desc" id="apply-desc">아래에 마인크래프트 닉네임을 입력하면 관리자가 확인할 수 있습니다.</p>
+      </div>
+
+      <form id="apply-form" class="apply-form">
+        <label for="playerName" id="player-name-label">마인크래프트 닉네임</label>
+        <input
+          type="text"
+          id="playerName"
+          name="playerName"
+          maxlength="16"
+          placeholder="예: KR_Yuki"
+          required
+        />
+
+        <button type="submit" class="primary-btn full-btn" id="submit-btn">신청 보내기</button>
+      </form>
+
+      <p id="apply-message" class="message"></p>
+    </section>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>

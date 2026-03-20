@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>관리자 페이지</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="admin-page">
+  <div class="admin-wrap">
+    <div class="admin-card">
+      <h1>관리자 페이지</h1>
+      <p class="muted">가입 신청 관리 / IP 수정 / 휴지통 복원 / IP 차단 / 사이트 문구 / 서버 상태 수동 조정</p>
+      <button onclick="loadAll()">새로고침</button>
+    </div>
+
+    <div class="admin-card">
+      <h2>가입 신청 목록</h2>
+      <p class="muted">삭제 시 휴지통으로 이동되며, 휴지통은 100개를 넘으면 오래된 순서대로 자동 삭제됩니다.</p>
+      <div id="applications">불러오는 중...</div>
+    </div>
+
+    <div class="admin-card">
+      <h2>휴지통 <span id="trashCount" class="muted">0/100</span></h2>
+      <div id="trashApplications">불러오는 중...</div>
+    </div>
+
+    <div class="admin-card">
+      <h2>차단된 IP</h2>
+      <div class="inline-row">
+        <input id="banIpInput" placeholder="차단할 IP 입력" />
+        <button onclick="banIp()">IP 차단</button>
+      </div>
+      <div id="bannedIps" style="margin-top:16px;">불러오는 중...</div>
+    </div>
+
+    <div class="admin-card">
+      <h2>사이트 전체 문구 / 상태 설정</h2>
+
+      <div class="admin-grid two-col">
+        <div>
+          <label>브랜드명</label>
+          <input id="brand" />
+        </div>
+        <div>
+          <label>배지 문구</label>
+          <input id="badge" />
+        </div>
+      </div>
+
+      <div class="admin-grid three-col">
+        <div>
+          <label>상단 메뉴 - 홈</label>
+          <input id="navHome" />
+        </div>
+        <div>
+          <label>상단 메뉴 - 서버정보</label>
+          <input id="navInfo" />
+        </div>
+        <div>
+          <label>상단 메뉴 - 가입신청</label>
+          <input id="navApply" />
+        </div>
+      </div>
+
+      <label>메인 제목</label>
+      <input id="heroTitle" />
+
+      <label>메인 설명</label>
+      <textarea id="homeDescription"></textarea>
+
+      <div class="admin-grid two-col">
+        <div>
+          <label>복사 버튼 문구</label>
+          <input id="copyButtonText" />
+        </div>
+        <div>
+          <label>가입 버튼 문구</label>
+          <input id="applyButtonText" />
+        </div>
+      </div>
+
+      <div class="admin-grid three-col">
+        <div>
+          <label>서버 주소 라벨</label>
+          <input id="serverAddressLabel" />
+        </div>
+        <div>
+          <label>서버 상태 라벨</label>
+          <input id="serverStatusLabel" />
+        </div>
+        <div>
+          <label>접속 가능 인원 라벨</label>
+          <input id="serverAcceptedCountLabel" />
+        </div>
+      </div>
+
+      <div class="admin-grid two-col">
+        <div>
+          <label>현재 접속 인원 라벨</label>
+          <input id="serverOnlineCountLabel" />
+        </div>
+        <div>
+          <label>현재 대기 인원 라벨</label>
+          <input id="serverPendingCountLabel" />
+        </div>
+      </div>
+
+      <label>서버 주소</label>
+      <input id="serverAddress" />
+
+      <div class="admin-divider"></div>
+      <h3>서버 상태 설정</h3>
+
+      <div class="admin-grid two-col">
+        <div>
+          <label>서버 상태 모드</label>
+          <select id="serverStatusMode">
+            <option value="auto">자동 조회</option>
+            <option value="manual">수동 입력</option>
+          </select>
+        </div>
+        <div>
+          <label>대기 인원 모드</label>
+          <select id="pendingCountMode">
+            <option value="auto">자동 계산</option>
+            <option value="manual">수동 입력</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="admin-grid three-col">
+        <div>
+          <label>수동 온라인 여부</label>
+          <select id="manualOnline">
+            <option value="true">온라인</option>
+            <option value="false">오프라인</option>
+          </select>
+        </div>
+        <div>
+          <label>수동 현재 접속 인원</label>
+          <input id="manualOnlineCount" type="number" min="0" />
+        </div>
+        <div>
+          <label>수동 최대 인원</label>
+          <input id="manualMaxCount" type="number" min="0" />
+        </div>
+      </div>
+
+      <div class="admin-grid two-col">
+        <div>
+          <label>수동 핑 문구</label>
+          <input id="manualPingText" />
+        </div>
+        <div>
+          <label>수동 상태 문구</label>
+          <input id="manualStatusText" />
+        </div>
+      </div>
+
+      <label>수동 대기 인원</label>
+      <input id="manualPendingCount" type="number" min="0" />
+
+      <div class="admin-divider"></div>
+      <h3>정보 섹션</h3>
+
+      <div class="admin-grid two-col">
+        <div>
+          <label>서버 특징 제목</label>
+          <input id="infoTitle" />
+        </div>
+        <div>
+          <label>접속 안내 제목</label>
+          <input id="guideTitle" />
+        </div>
+      </div>
+
+      <label>서버 특징 목록 (한 줄에 하나)</label>
+      <textarea id="featuresText"></textarea>
+
+      <label>접속 안내 목록 (한 줄에 하나)</label>
+      <textarea id="guidesText"></textarea>
+
+      <div class="admin-divider"></div>
+      <h3>가입 섹션</h3>
+
+      <div class="admin-grid two-col">
+        <div>
+          <label>가입 섹션 소제목</label>
+          <input id="joinMiniTitle" />
+        </div>
+        <div>
+          <label>가입 섹션 제목</label>
+          <input id="joinTitle" />
+        </div>
+      </div>
+
+      <label>가입 설명</label>
+      <textarea id="applyDescription"></textarea>
+
+      <div class="admin-grid two-col">
+        <div>
+          <label>닉네임 입력 라벨</label>
+          <input id="playerNameLabel" />
+        </div>
+        <div>
+          <label>닉네임 플레이스홀더</label>
+          <input id="playerNamePlaceholder" />
+        </div>
+      </div>
+
+      <label>제출 버튼 문구</label>
+      <input id="submitButtonText" />
+
+      <button onclick="saveSettings()">저장</button>
+      <p id="settingsMessage" class="muted"></p>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
